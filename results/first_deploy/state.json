@@ -1,0 +1,236 @@
+{
+  "transcript": [
+    "Stale, proven on GenLayer Bradbury with real transactions",
+    "  court 0xaB1A6b0b7Cf2b55412497A81d7f424b34E03eF83 | asked by pchg 0xbdb591cddd787956a4fb17a8f4c325366525efd2 | the moment and the round: two RPCs of each chain; the market: OKX and Coinbase",
+    "\nrulings",
+    "    STALE_ETH: no ruling stored yet (ACCEPTED); asking again",
+    "  FAIL  Base, the outage of 2025-08-05, ETH / USD: undefined, wanted STALE",
+    "    STALE_BTC: no ruling stored yet (ACCEPTED); asking again",
+    "  FAIL  the same transaction, BTC / USD: undefined, wanted STALE",
+    "  PASS  an Aave liquidation in the crash of 2025-10-10, ETH / USD on Ethereum: SOUND, wanted SOUND | The feed showed $3899.52 per ETH, published 528 s earlier, within its 3600 s heartbeat; the market traded $3851.68 to $3885.52 that minute, 36 bps outside it (100 allowed).",
+    "\nno ruling where there is nothing to rule on",
+    "  PASS  a hash Ethereum never saw: nothing stored | round ACCEPTED FINISHED_WITH_RETURN",
+    "  PASS  a feed the court does not list (Base USDC / USD): nothing stored | round ACCEPTED FINISHED_WITH_RETURN",
+    "  PASS  a chain the court does not read: nothing stored | round ACCEPTED FINISHED_WITH_RETURN",
+    "\nreads other contracts gate on",
+    "  PASS  sound() is false for a STALE price",
+    "  PASS  sound() is true for a SOUND price",
+    "  PASS  sound() is false for a pair never ruled",
+    "  FAIL  the stale ruling records the round, its price, its age against the heartbeat, and both candles | round undefined, $NaN published undefined s before, heartbeat undefined s, market NaN..NaN",
+    "  PASS  the crash ruling shows the price was current and within the allowance of the market | age 528 s of 3600, 36 bps from the band of 100 allowed",
+    "  FAIL  every ruling carries an evidence digest anyone can recompute",
+    "\na final ruling is never changed",
+    "  FAIL  asking again leaves the ruling as it was",
+    "  FAIL  the court lists exactly the three rulings | ETH STALE, ETH SOUND",
+    "\n8/14 checks passed"
+  ],
+  "checks": [
+    {
+      "label": "Base, the outage of 2025-08-05, ETH / USD: undefined, wanted STALE",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "label": "the same transaction, BTC / USD: undefined, wanted STALE",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "label": "an Aave liquidation in the crash of 2025-10-10, ETH / USD on Ethereum: SOUND, wanted SOUND",
+      "ok": true,
+      "detail": "The feed showed $3899.52 per ETH, published 528 s earlier, within its 3600 s heartbeat; the market traded $3851.68 to $3885.52 that minute, 36 bps outside it (100 allowed)."
+    },
+    {
+      "label": "a hash Ethereum never saw: nothing stored",
+      "ok": true,
+      "detail": "round ACCEPTED FINISHED_WITH_RETURN"
+    },
+    {
+      "label": "a feed the court does not list (Base USDC / USD): nothing stored",
+      "ok": true,
+      "detail": "round ACCEPTED FINISHED_WITH_RETURN"
+    },
+    {
+      "label": "a chain the court does not read: nothing stored",
+      "ok": true,
+      "detail": "round ACCEPTED FINISHED_WITH_RETURN"
+    },
+    {
+      "label": "sound() is false for a STALE price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "sound() is true for a SOUND price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "sound() is false for a pair never ruled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "the stale ruling records the round, its price, its age against the heartbeat, and both candles",
+      "ok": false,
+      "detail": "round undefined, $NaN published undefined s before, heartbeat undefined s, market NaN..NaN"
+    },
+    {
+      "label": "the crash ruling shows the price was current and within the allowance of the market",
+      "ok": true,
+      "detail": "age 528 s of 3600, 36 bps from the band of 100 allowed"
+    },
+    {
+      "label": "every ruling carries an evidence digest anyone can recompute",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "label": "asking again leaves the ruling as it was",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "label": "the court lists exactly the three rulings",
+      "ok": false,
+      "detail": "ETH STALE, ETH SOUND"
+    }
+  ],
+  "txs": [
+    {
+      "label": "rule STALE_ETH",
+      "hash": "0x635848ea05234a6048a031285e07d82048249927352ce996a8ac77807ebe1420"
+    },
+    {
+      "label": "rule STALE_ETH",
+      "hash": "0x50d6f05d072f3b15549ffec8240d5aef88075bc2a22b3bd1d6c1d31be9a74410"
+    },
+    {
+      "label": "rule STALE_BTC",
+      "hash": "0x9d5a5f961d2002360e81ff9e7fb8e36d034a790ab4b930999aed98eb94d88ff9"
+    },
+    {
+      "label": "rule STALE_BTC",
+      "hash": "0x5f8e5f4785ab569fb0044cf71ebcbbbe1474820ea71f1c92b4be7abdcd50d715"
+    },
+    {
+      "label": "rule SOUND_CRASH",
+      "hash": "0x29d406856eee04f4d3001560a2cf36355ff29c3b48b8f0fcb124626006d8e70c"
+    },
+    {
+      "label": "rule UNKNOWN",
+      "hash": "0x4113e159ce434060d3e67ca14eb1d53a821868828827ab3501d28179a8e90c43"
+    },
+    {
+      "label": "rule UNLISTED_FEED",
+      "hash": "0xbfecb40b665293af4e890eb43d590cc39982fd5d4ba58cdf86bffe0ed758e5c5"
+    },
+    {
+      "label": "rule OTHER_CHAIN",
+      "hash": "0xa9a0779ff122465b9ef5d14089458e14d310e4baef9ab6e2a34c8a2037ebb670"
+    },
+    {
+      "label": "rule again",
+      "hash": "0x981ed5e4e69239769d648ec478c705d011400ca01e5282e887ac2cb44508323e"
+    }
+  ],
+  "STALE_ETH": {
+    "hash": "0x50d6f05d072f3b15549ffec8240d5aef88075bc2a22b3bd1d6c1d31be9a74410",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "ruling": {
+      "exists": false
+    },
+    "final": true
+  },
+  "STALE_BTC": {
+    "hash": "0x5f8e5f4785ab569fb0044cf71ebcbbbe1474820ea71f1c92b4be7abdcd50d715",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "ruling": {
+      "exists": false
+    },
+    "final": true
+  },
+  "SOUND_CRASH": {
+    "hash": "0x29d406856eee04f4d3001560a2cf36355ff29c3b48b8f0fcb124626006d8e70c",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "ruling": {
+      "age": 528,
+      "allowed_bps": 100,
+      "answer": "389952000000",
+      "asset": "ETH",
+      "block": 23549924,
+      "chain": 1,
+      "coinbase": [
+        "385473000000",
+        "388552000000",
+        "385473000000"
+      ],
+      "deviation_bps": 50,
+      "evidence": "d2b93c377ccaaef61ff08bba93d801dcce579ed1b909845430033e76cf2ba59d",
+      "feed": "0x5f4ec3df9cbd43714fe2740f5e3616155c5b8419",
+      "heartbeat": 3600,
+      "high": 388552000000,
+      "index": 1,
+      "low": 385168000000,
+      "minute": 1760130660,
+      "miss_bps": 36,
+      "off_market": false,
+      "okx": [
+        "385168000000",
+        "388366000000",
+        "385260000000"
+      ],
+      "round": "129127208515966880102",
+      "stale": false,
+      "time": 1760130671,
+      "updated_at": 1760130143,
+      "verdict": "SOUND",
+      "why": "The feed showed $3899.52 per ETH, published 528 s earlier, within its 3600 s heartbeat; the market traded $3851.68 to $3885.52 that minute, 36 bps outside it (100 allowed).",
+      "tx": "0x99982cef6ee22086df5b399f51bffb6a4ffcf15758b7346c9dda91c0cfd6cf80",
+      "chain_name": "ethereum",
+      "ruled_at": 1795788450,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": {
+        "chain": [
+          "https://rpc.mevblocker.io",
+          "https://gateway.tenderly.co/public/mainnet"
+        ],
+        "market": [
+          "OKX ETH-USDT",
+          "Coinbase ETH-USD"
+        ]
+      }
+    },
+    "final": true
+  },
+  "UNKNOWN": {
+    "hash": "0x4113e159ce434060d3e67ca14eb1d53a821868828827ab3501d28179a8e90c43",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "ruling": {
+      "exists": false
+    },
+    "final": true
+  },
+  "UNLISTED_FEED": {
+    "hash": "0xbfecb40b665293af4e890eb43d590cc39982fd5d4ba58cdf86bffe0ed758e5c5",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "ruling": {
+      "exists": false
+    },
+    "final": true
+  },
+  "OTHER_CHAIN": {
+    "hash": "0xa9a0779ff122465b9ef5d14089458e14d310e4baef9ab6e2a34c8a2037ebb670",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "ruling": {
+      "exists": false
+    },
+    "final": true
+  }
+}

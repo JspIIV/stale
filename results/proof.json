@@ -1,0 +1,284 @@
+{
+  "court": "0x33d6Ec2894d128daaaFcDB75D07Bc0F05282AecD",
+  "checks": [
+    {
+      "label": "Base, the outage of 2025-08-05, ETH / USD: STALE, wanted STALE",
+      "ok": true,
+      "detail": "The feed showed $3671.32 per ETH, published 2090 s earlier, past its 1200 s heartbeat: the feed had stopped updating; the market traded $3661.87 to $3666.87 that minute, 12 bps outside it (65 allowed)."
+    },
+    {
+      "label": "the same transaction, BTC / USD: STALE, wanted STALE",
+      "ok": true,
+      "detail": "The feed showed $114384.35 per BTC, published 2822 s earlier, past its 1200 s heartbeat: the feed had stopped updating; the market traded $114278.77 to $114333.90 that minute, 4 bps outside it (60 allowed)."
+    },
+    {
+      "label": "an Aave liquidation in the crash of 2025-10-10, ETH / USD on Ethereum: SOUND, wanted SOUND",
+      "ok": true,
+      "detail": "The feed showed $3899.52 per ETH, published 528 s earlier, within its 3600 s heartbeat; the market traded $3851.68 to $3885.52 that minute, 36 bps outside it (100 allowed)."
+    },
+    {
+      "label": "a hash Ethereum never saw: nothing stored",
+      "ok": true,
+      "detail": "round ACCEPTED FINISHED_WITH_RETURN"
+    },
+    {
+      "label": "a feed the court does not list (Base USDC / USD): nothing stored",
+      "ok": true,
+      "detail": "round ACCEPTED FINISHED_WITH_RETURN"
+    },
+    {
+      "label": "a chain the court does not read: nothing stored",
+      "ok": true,
+      "detail": "round ACCEPTED FINISHED_WITH_RETURN"
+    },
+    {
+      "label": "sound() is false for a STALE price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "sound() is true for a SOUND price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "sound() is false for a pair never ruled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "the stale ruling records the round, its price, its age against the heartbeat, and both candles",
+      "ok": true,
+      "detail": "round 18446744073709711132, $3671.32 published 2090 s before, heartbeat 1200 s, market 3661.87..3666.87"
+    },
+    {
+      "label": "the crash ruling shows the price was current and within the allowance of the market",
+      "ok": true,
+      "detail": "age 528 s of 3600, 36 bps from the band of 100 allowed"
+    },
+    {
+      "label": "every ruling carries an evidence digest anyone can recompute",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "asking again leaves the ruling as it was",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "the court lists exactly the three rulings",
+      "ok": true,
+      "detail": "ETH SOUND, BTC STALE, ETH STALE"
+    }
+  ],
+  "rulings": {
+    "STALE_ETH": {
+      "age": 2090,
+      "allowed_bps": 65,
+      "answer": "367132000000",
+      "asset": "ETH",
+      "block": 33793334,
+      "chain": 8453,
+      "coinbase": [
+        "366187000000",
+        "366633000000",
+        "366225000000"
+      ],
+      "deviation_bps": 15,
+      "evidence": "66df252133ae61324abb319ef3f6b8c5a9be43316aad554d61bcc76444f6ae0d",
+      "feed": "0x71041dddad3595f9ced3dccfbe3d1f4b0a16bb70",
+      "heartbeat": 1200,
+      "high": 366687000000,
+      "index": 1,
+      "low": 366187000000,
+      "minute": 1754376000,
+      "miss_bps": 12,
+      "off_market": false,
+      "okx": [
+        "366280000000",
+        "366687000000",
+        "366343000000"
+      ],
+      "round": "18446744073709711132",
+      "stale": true,
+      "time": 1754376015,
+      "updated_at": 1754373925,
+      "verdict": "STALE",
+      "why": "The feed showed $3671.32 per ETH, published 2090 s earlier, past its 1200 s heartbeat: the feed had stopped updating; the market traded $3661.87 to $3666.87 that minute, 12 bps outside it (65 allowed).",
+      "tx": "0x3b3706b69f92f9b71ecc530946ae8643dc4982f67982ba18b13bd97a5f65326f",
+      "chain_name": "base",
+      "ruled_at": 1795789486,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": {
+        "chain": [
+          "https://base.drpc.org",
+          "https://gateway.tenderly.co/public/base"
+        ],
+        "market": [
+          "OKX ETH-USDT",
+          "Coinbase ETH-USD"
+        ]
+      }
+    },
+    "STALE_BTC": {
+      "age": 2822,
+      "allowed_bps": 60,
+      "answer": "11438435967894",
+      "asset": "BTC",
+      "block": 33793334,
+      "chain": 8453,
+      "coinbase": [
+        "11427877000000",
+        "11431459000000",
+        "11428522000000"
+      ],
+      "deviation_bps": 10,
+      "evidence": "c35e5bfb832d2669f781066af8cabb2dcdd76d7988c606edd5707b60f30b76ec",
+      "feed": "0x64c911996d3c6ac71f9b455b1e8e7266bcbd848f",
+      "heartbeat": 1200,
+      "high": 11433390000000,
+      "index": 1,
+      "low": 11427877000000,
+      "minute": 1754376000,
+      "miss_bps": 4,
+      "off_market": false,
+      "okx": [
+        "11430000000000",
+        "11433390000000",
+        "11430010000000"
+      ],
+      "round": "18446744073709679471",
+      "stale": true,
+      "time": 1754376015,
+      "updated_at": 1754373193,
+      "verdict": "STALE",
+      "why": "The feed showed $114384.35 per BTC, published 2822 s earlier, past its 1200 s heartbeat: the feed had stopped updating; the market traded $114278.77 to $114333.90 that minute, 4 bps outside it (60 allowed).",
+      "tx": "0x3b3706b69f92f9b71ecc530946ae8643dc4982f67982ba18b13bd97a5f65326f",
+      "chain_name": "base",
+      "ruled_at": 1795789511,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": {
+        "chain": [
+          "https://base.drpc.org",
+          "https://gateway.tenderly.co/public/base"
+        ],
+        "market": [
+          "OKX BTC-USDT",
+          "Coinbase BTC-USD"
+        ]
+      }
+    },
+    "SOUND_CRASH": {
+      "age": 528,
+      "allowed_bps": 100,
+      "answer": "389952000000",
+      "asset": "ETH",
+      "block": 23549924,
+      "chain": 1,
+      "coinbase": [
+        "385473000000",
+        "388552000000",
+        "385473000000"
+      ],
+      "deviation_bps": 50,
+      "evidence": "d2b93c377ccaaef61ff08bba93d801dcce579ed1b909845430033e76cf2ba59d",
+      "feed": "0x5f4ec3df9cbd43714fe2740f5e3616155c5b8419",
+      "heartbeat": 3600,
+      "high": 388552000000,
+      "index": 1,
+      "low": 385168000000,
+      "minute": 1760130660,
+      "miss_bps": 36,
+      "off_market": false,
+      "okx": [
+        "385168000000",
+        "388366000000",
+        "385260000000"
+      ],
+      "round": "129127208515966880102",
+      "stale": false,
+      "time": 1760130671,
+      "updated_at": 1760130143,
+      "verdict": "SOUND",
+      "why": "The feed showed $3899.52 per ETH, published 528 s earlier, within its 3600 s heartbeat; the market traded $3851.68 to $3885.52 that minute, 36 bps outside it (100 allowed).",
+      "tx": "0x99982cef6ee22086df5b399f51bffb6a4ffcf15758b7346c9dda91c0cfd6cf80",
+      "chain_name": "ethereum",
+      "ruled_at": 1795789558,
+      "by": "0xbdb591cddd787956a4fb17a8f4c325366525efd2",
+      "sources": {
+        "chain": [
+          "https://rpc.mevblocker.io",
+          "https://gateway.tenderly.co/public/mainnet"
+        ],
+        "market": [
+          "OKX ETH-USDT",
+          "Coinbase ETH-USD"
+        ]
+      }
+    }
+  },
+  "txs": [
+    {
+      "label": "rule STALE_ETH",
+      "hash": "0x5b9024e7d2a906314d1fae217d681fa2a608f5f06a2faea7f0dd75f925e236e5"
+    },
+    {
+      "label": "rule STALE_ETH",
+      "hash": "0xbe3fa24ca577c1284a21e9473e936c2fc5145629bf5b6d5aaed4e044caa092a8"
+    },
+    {
+      "label": "rule STALE_ETH",
+      "hash": "0x7358cbd11764c288984b6e62c2cab52b55370284adcefefbfb964bd17825e0f2"
+    },
+    {
+      "label": "rule STALE_BTC",
+      "hash": "0x088e6f3442f1b02e01cd3baa30f33a1832cd7a54beb5c6b89f28d03cece37a98"
+    },
+    {
+      "label": "rule SOUND_CRASH",
+      "hash": "0x8a808fda099f92e556fc4c257017c89d7e7bf1a8ddd55feb3e00d47f854f2a8a"
+    },
+    {
+      "label": "rule UNKNOWN",
+      "hash": "0xf54c86f7b2a32ef1655654c2a033d9cdedda93595183f30b747e0f7932fca41c"
+    },
+    {
+      "label": "rule UNLISTED_FEED",
+      "hash": "0x52fc7c4b07f82f20299cb987448171639d4299421e1ebdec389e77aac76ae95a"
+    },
+    {
+      "label": "rule OTHER_CHAIN",
+      "hash": "0xd8925e2731a41e40fa5953e0d6e464382c4a48c20dd72d2cabc166e8aad92796"
+    },
+    {
+      "label": "rule again",
+      "hash": "0x52a69e1d6ba1d13396a05966345b72bc666bab74d4587bfc3c0c46ec8354cbc3"
+    }
+  ],
+  "transcript": [
+    "Stale, proven on GenLayer Bradbury with real transactions",
+    "  court 0x33d6Ec2894d128daaaFcDB75D07Bc0F05282AecD | asked by pchg 0xbdb591cddd787956a4fb17a8f4c325366525efd2 | the moment and the round: two RPCs of each chain; the market: OKX and Coinbase",
+    "\nrulings",
+    "    STALE_ETH: no ruling stored yet (ACCEPTED); asking again",
+    "    STALE_ETH: no ruling stored yet (ACCEPTED); asking again",
+    "  PASS  Base, the outage of 2025-08-05, ETH / USD: STALE, wanted STALE | The feed showed $3671.32 per ETH, published 2090 s earlier, past its 1200 s heartbeat: the feed had stopped updating; the market traded $3661.87 to $3666.87 that minute, 12 bps outside it (65 allowed).",
+    "  PASS  the same transaction, BTC / USD: STALE, wanted STALE | The feed showed $114384.35 per BTC, published 2822 s earlier, past its 1200 s heartbeat: the feed had stopped updating; the market traded $114278.77 to $114333.90 that minute, 4 bps outside it (60 allowed).",
+    "  PASS  an Aave liquidation in the crash of 2025-10-10, ETH / USD on Ethereum: SOUND, wanted SOUND | The feed showed $3899.52 per ETH, published 528 s earlier, within its 3600 s heartbeat; the market traded $3851.68 to $3885.52 that minute, 36 bps outside it (100 allowed).",
+    "\nno ruling where there is nothing to rule on",
+    "  PASS  a hash Ethereum never saw: nothing stored | round ACCEPTED FINISHED_WITH_RETURN",
+    "  PASS  a feed the court does not list (Base USDC / USD): nothing stored | round ACCEPTED FINISHED_WITH_RETURN",
+    "  PASS  a chain the court does not read: nothing stored | round ACCEPTED FINISHED_WITH_RETURN",
+    "\nreads other contracts gate on",
+    "  PASS  sound() is false for a STALE price",
+    "  PASS  sound() is true for a SOUND price",
+    "  PASS  sound() is false for a pair never ruled",
+    "  PASS  the stale ruling records the round, its price, its age against the heartbeat, and both candles | round 18446744073709711132, $3671.32 published 2090 s before, heartbeat 1200 s, market 3661.87..3666.87",
+    "  PASS  the crash ruling shows the price was current and within the allowance of the market | age 528 s of 3600, 36 bps from the band of 100 allowed",
+    "  PASS  every ruling carries an evidence digest anyone can recompute",
+    "\na final ruling is never changed",
+    "  PASS  asking again leaves the ruling as it was",
+    "  PASS  the court lists exactly the three rulings | ETH SOUND, BTC STALE, ETH STALE",
+    "\n14/14 checks passed"
+  ]
+}

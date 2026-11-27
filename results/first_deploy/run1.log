@@ -1,0 +1,28 @@
+Stale, proven on GenLayer Bradbury with real transactions
+  court 0xaB1A6b0b7Cf2b55412497A81d7f424b34E03eF83 | asked by pchg 0xbdb591cddd787956a4fb17a8f4c325366525efd2 | the moment and the round: two RPCs of each chain; the market: OKX and Coinbase
+
+rulings
+    STALE_ETH: no ruling stored yet (ACCEPTED); asking again
+  FAIL  Base, the outage of 2025-08-05, ETH / USD: undefined, wanted STALE
+    STALE_BTC: no ruling stored yet (ACCEPTED); asking again
+  FAIL  the same transaction, BTC / USD: undefined, wanted STALE
+  PASS  an Aave liquidation in the crash of 2025-10-10, ETH / USD on Ethereum: SOUND, wanted SOUND | The feed showed $3899.52 per ETH, published 528 s earlier, within its 3600 s heartbeat; the market traded $3851.68 to $3885.52 that minute, 36 bps outside it (100 allowed).
+
+no ruling where there is nothing to rule on
+  PASS  a hash Ethereum never saw: nothing stored | round ACCEPTED FINISHED_WITH_RETURN
+  PASS  a feed the court does not list (Base USDC / USD): nothing stored | round ACCEPTED FINISHED_WITH_RETURN
+  PASS  a chain the court does not read: nothing stored | round ACCEPTED FINISHED_WITH_RETURN
+
+reads other contracts gate on
+  PASS  sound() is false for a STALE price
+  PASS  sound() is true for a SOUND price
+  PASS  sound() is false for a pair never ruled
+  FAIL  the stale ruling records the round, its price, its age against the heartbeat, and both candles | round undefined, $NaN published undefined s before, heartbeat undefined s, market NaN..NaN
+  PASS  the crash ruling shows the price was current and within the allowance of the market | age 528 s of 3600, 36 bps from the band of 100 allowed
+  FAIL  every ruling carries an evidence digest anyone can recompute
+
+a final ruling is never changed
+  FAIL  asking again leaves the ruling as it was
+  FAIL  the court lists exactly the three rulings | ETH STALE, ETH SOUND
+
+8/14 checks passed

@@ -1,0 +1,17 @@
+8453 ETH STALE age 2090 ruled_at 2026-11-27T14:14:20.000Z The feed showed $3671.32 per ETH, published 2090 s earlier, past its 1200 s heartbeat: the
+1 ETH SOUND age 528 ruled_at 2026-11-27T14:07:30.000Z The feed showed $3899.52 per ETH, published 528 s earlier, within its 3600 s heartbeat; th
+node:fs:441
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open 'D:\projects\GenLayer\stale\results\state.json'
+    at Object.readFileSync (node:fs:441:20)
+    at file:///D:/projects/GenLayer/stale/scripts/_peek.mjs:7:26
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'D:\\projects\\GenLayer\\stale\\results\\state.json'
+}
+
+Node.js v24.18.0

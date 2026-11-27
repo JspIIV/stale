@@ -1,0 +1,20 @@
+{
+  "name": "stale",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Stale: Internet Court rulings on whether a Chainlink price was fit to use at a transaction. The round in effect comes from the feed's own history on two RPCs, the market from OKX and Coinbase; the verdict is STALE, OFF_MARKET or SOUND",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JspIIV/stale.git"
+  },
+  "scripts": {
+    "test": "python tests/stale_rules.py",
+    "test:live": "python tests/stale_rules.py --live"
+  },
+  "dependencies": {
+    "ethers": "^6.17.0",
+    "genlayer-js": "^2.1.0"
+  }
+}

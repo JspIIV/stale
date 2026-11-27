@@ -1,0 +1,5 @@
+Stale: Internet Court rulings on whether a Chainlink price was fit to use at a transaction.
+
+Anybody names a transaction and a Chainlink feed. GenLayer validators find the feed's round in effect at that exact place in the chain from the feed's own past rounds, read from two independent RPCs, compare its age with the feed's heartbeat and its price with that minute's OKX and Coinbase candles, and rule STALE, OFF_MARKET or SOUND. Nobody supplies a price or a time, and no model is asked. Other contracts gate on sound(chain, tx, feed): a lending market that compensates users liquidated on a stale price, an insurance pool, a risk desk.
+
+Live on Bradbury Phase 3 and proven with real transactions: Base's sequencer halt of 2025-08-05, when ETH / USD and BTC / USD were 35 and 47 minutes old, and an Aave liquidation in the crash of 2025-10-10, when the feed held up. ETH / USD and BTC / USD on Ethereum, Optimism, Base and Arbitrum.

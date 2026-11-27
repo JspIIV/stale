@@ -1,0 +1,13 @@
+{
+  "network": "genlayer testnet bradbury phase 3",
+  "address": "0x33d6Ec2894d128daaaFcDB75D07Bc0F05282AecD",
+  "tx": "0xc1b6cd6472ee750fa6aa580f9719d7f64dc0a5b31e4d53608ea6e4ce38fe81bf",
+  "deployer": "0xBdB591cDdd787956a4fB17a8f4C325366525EfD2",
+  "deployed_at": "2026-11-27T14:23:23.376Z",
+  "explorer": "https://scan.bradbury.genlayer.com/address/0x33d6Ec2894d128daaaFcDB75D07Bc0F05282AecD",
+  "previous": {
+    "address": "0xaB1A6b0b7Cf2b55412497A81d7f424b34E03eF83",
+    "tx": "0x7d893f693537e597d09f10ac22ff67e082d007b81c678b7b4794793868e99627",
+    "why_replaced": "Its Base reads went to mainnet.base.org, which GenLayer validators could not reach (every request timed out after 60 s, three times): two of the three Base rulings never landed. Base, Optimism and Arbitrum now search through drpc, a connection failure is no longer retried, and the search guesses the round from the time. Its proof run is kept in results/first_deploy/."
+  }
+}
